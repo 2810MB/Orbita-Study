@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Órbita Study — Seu conhecimento. Seu ritmo. Seu próximo nível.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde-escuro:#0B3D2E;
+  --verde-escuro-2:#0E4F3B;
+  --verde-vibrante:#2ECC71;
+  --verde-vibrante-2:#27AE60;
+  --offwhite:#F7F5EF;
+  --azul-profundo:#0E1B33;
+  --azul-profundo-2:#16294A;
+  --lilas:#C9B8E8;
+  --dourado:#C9A227;
+  --texto-escuro:#12241C;
+  --texto-claro:#F7F5EF;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(11,61,46,.18);
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--offwhite);
+  color:var(--texto-escuro);
+  min-height:100vh;
+  background-image:radial-gradient(circle at 15% 8%, rgba(201,184,232,.18), transparent 40%),
+                    radial-gradient(circle at 90% 0%, rgba(46,204,113,.12), transparent 35%);
+}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;border:none;}
+input,select{font-family:inherit;}
+a{color:inherit;text-decoration:none;}
+.hidden{display:none !important;}
+::selection{background:var(--verde-vibrante);color:#fff;}
+
+/* ---------- ESTRELAS DE FUNDO ---------- */
+.stars-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.5;}
+.stars-bg span{position:absolute;background:#fff;border-radius:50%;opacity:.6;animation:twinkle 4s infinite ease-in-out;}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.8}}
+
+/* ---------- BOTÕES ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 26px;border-radius:100px;font-weight:700;font-size:14.5px;
+  letter-spacing:.02em;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn-primary{background:var(--verde-vibrante);color:#08301F;box-shadow:0 6px 18px rgba(46,204,113,.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(46,204,113,.45);}
+.btn-outline{background:transparent;color:var(--verde-escuro);border:1.5px solid var(--verde-escuro);}
+.btn-outline:hover{background:var(--verde-escuro);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);}
+.btn-dark{background:var(--azul-profundo);color:#fff;}
+.btn-dark:hover{transform:translateY(-2px);}
+.btn-small{padding:9px 16px;font-size:13px;border-radius:100px;}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none !important;}
+.btn-block{width:100%;}
+
+/* ---------- MODAL DE PLANOS ---------- */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(11,20,15,.72);backdrop-filter:blur(6px);
+  z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal-card{
+  background:linear-gradient(180deg,#0E1B33,#0B3D2E 130%);
+  color:#fff;border-radius:24px;max-width:920px;width:100%;
+  padding:38px 34px 30px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5);
+  max-height:92vh;overflow-y:auto;
+  border:1px solid rgba(201,184,232,.25);
+}
+.modal-close{
+  position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.12);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+.modal-close:hover{background:rgba(255,255,255,.25);}
+.modal-eyebrow{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--lilas);}
+.modal-title{font-family:var(--font-display);font-size:clamp(24px,4vw,34px);margin:8px 0 6px;}
+.modal-sub{color:rgba(247,245,239,.75);font-size:15px;max-width:560px;margin-bottom:26px;}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.plan-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;
+  padding:22px 18px;display:flex;flex-direction:column;gap:10px;position:relative;
+}
+.plan-card.featured{border-color:var(--dourado);background:linear-gradient(160deg,rgba(201,162,39,.18),rgba(255,255,255,.05));}
+.plan-badge{position:absolute;top:-11px;left:18px;background:var(--dourado);color:#241a00;font-size:11px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.03em;}
+.plan-name{font-family:var(--font-display);font-size:19px;}
+.plan-price{font-family:var(--font-mono);font-size:26px;font-weight:700;}
+.plan-price span{font-size:13px;font-weight:500;color:rgba(255,255,255,.6);}
+.plan-list{list-style:none;font-size:13.5px;color:rgba(255,255,255,.82);display:flex;flex-direction:column;gap:7px;margin:4px 0 8px;}
+.plan-list li{display:flex;gap:8px;align-items:flex-start;}
+.plan-list li::before{content:"✓";color:var(--verde-vibrante);font-weight:700;}
+.referral-note{margin-top:22px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;font-size:13px;color:rgba(255,255,255,.8);}
+
+/* ---------- AUTENTICAÇÃO ---------- */
+.auth-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1;
+}
+.auth-card{
+  background:#fff;border-radius:24px;max-width:440px;width:100%;padding:38px 32px;box-shadow:var(--shadow);
+  border:1px solid rgba(11,61,46,.08);
+}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:22px;}
+.auth-logo .orb{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg, var(--verde-vibrante), var(--lilas), var(--dourado), var(--verde-vibrante));}
+.auth-logo b{font-family:var(--font-display);font-size:19px;color:var(--verde-escuro);}
+.auth-title{font-family:var(--font-display);font-size:25px;margin-bottom:4px;color:var(--texto-escuro);}
+.auth-sub{color:#5b6b62;font-size:14px;margin-bottom:22px;}
+.tabbar{display:flex;background:#EFEDE4;border-radius:100px;padding:4px;margin-bottom:22px;}
+.tabbar button{flex:1;padding:9px;border-radius:100px;font-weight:600;font-size:13.5px;color:#5b6b62;background:transparent;}
+.tabbar button.active{background:var(--verde-escuro);color:#fff;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12.5px;font-weight:600;color:#3c4a42;margin-bottom:6px;}
+.field input,.field select{
+  width:100%;padding:12px 14px;border:1.5px solid #E1DED2;border-radius:12px;font-size:14.5px;background:#FBFAF6;
+  transition:border-color .15s;
+}
+.field input:focus,.field select:focus{outline:none;border-color:var(--verde-vibrante);}
+.login-method-toggle{display:flex;gap:8px;margin-bottom:14px;}
+.login-method-toggle button{flex:1;padding:9px;border-radius:10px;font-size:12.5px;font-weight:600;background:#EFEDE4;color:#5b6b62;}
+.login-method-toggle button.active{background:var(--lilas);color:#241a3d;}
+.auth-error{background:#FDECEC;color:#B3261E;font-size:13px;padding:10px 12px;border-radius:10px;margin-bottom:12px;}
+.auth-foot{margin-top:18px;text-align:center;font-size:13px;color:#5b6b62;}
+.auth-foot b{color:var(--verde-escuro);cursor:pointer;}
+
+/* ---------- APP LAYOUT ---------- */
+#app{position:relative;z-index:1;}
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(11,61,46,.97);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:space-between;padding:14px 26px;color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;}
+.brand .orb{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 210deg, var(--verde-vibrante), var(--lilas), var(--dourado), var(--verde-vibrante));flex-shrink:0;}
+.nav-main{display:flex;gap:4px;}
+.nav-main button{
+  padding:9px 15px;border-radius:100px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.7);background:transparent;
+  transition:background .15s,color .15s;
+}
+.nav-main button:hover{color:#fff;}
+.nav-main button.active{background:var(--verde-vibrante);color:#08301F;}
+.top-actions{display:flex;align-items:center;gap:10px;position:relative;}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;position:relative;transition:background .15s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.22);}
+.notif-dot{position:absolute;top:6px;right:7px;width:8px;height:8px;background:#FF5D5D;border-radius:50%;border:2px solid var(--verde-escuro);}
+.avatar-chip{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid var(--verde-vibrante);cursor:pointer;background:#fff;}
+.avatar-chip svg{width:100%;height:100%;}
+.hamburger{display:none;background:rgba(255,255,255,.1);color:#fff;width:38px;height:38px;border-radius:10px;font-size:18px;}
+.dropdown{
+  position:absolute;top:48px;right:0;background:#fff;color:var(--texto-escuro);border-radius:14px;box-shadow:var(--shadow);
+  width:300px;padding:8px;z-index:60;border:1px solid rgba(11,61,46,.08);
+}
+.dropdown h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:#8a9a90;padding:8px 10px 4px;}
+.notif-item{padding:10px;border-radius:10px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start;}
+.notif-item:hover{background:#F3F1E8;}
+.notif-item .n-ico{font-size:16px;}
+.search-box{position:relative;}
+.search-box input{
+  width:220px;padding:9px 14px 9px 34px;border-radius:100px;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:13px;
+}
+.search-box input::placeholder{color:rgba(255,255,255,.55);}
+.search-box .s-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.6);font-size:13px;}
+.search-results{position:absolute;top:44px;left:0;width:280px;background:#fff;color:var(--texto-escuro);border-radius:14px;box-shadow:var(--shadow);padding:8px;max-height:320px;overflow-y:auto;}
+.search-results .sr-item{padding:9px 10px;border-radius:10px;font-size:13px;display:flex;justify-content:space-between;}
+.search-results .sr-item:hover{background:#F3F1E8;cursor:pointer;}
+.search-results .sr-cat{font-size:10.5px;color:#8a9a90;text-transform:uppercase;}
+
+.mobile-menu{display:none;flex-direction:column;background:var(--verde-escuro);padding:10px 16px 16px;gap:4px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu button{text-align:left;padding:11px 14px;border-radius:10px;color:rgba(255,255,255,.8);background:transparent;font-weight:600;font-size:14px;}
+.mobile-menu button.active{background:var(--verde-vibrante);color:#08301F;}
+
+.view{padding:32px 26px 70px;max-width:1180px;margin:0 auto;}
+.view-head{margin-bottom:26px;}
+.eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-vibrante-2);}
+.view-title{font-family:var(--font-display);font-size:clamp(24px,3.4vw,34px);color:var(--azul-profundo);margin-top:4px;}
+.view-sub{color:#5b6b62;font-size:14.5px;margin-top:6px;max-width:640px;}
+
+/* ---------- DASHBOARD ---------- */
+.hud-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:26px;}
+.card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 4px 18px rgba(11,61,46,.07);border:1px solid rgba(11,61,46,.06);}
+.greeting-card{
+  background:linear-gradient(135deg,var(--azul-profundo),var(--verde-escuro) 120%);color:#fff;position:relative;overflow:hidden;
+}
+.greeting-card::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(46,204,113,.35),transparent 70%);}
+.greeting-card h2{font-family:var(--font-display);font-size:24px;margin-bottom:6px;}
+.greeting-card p{color:rgba(255,255,255,.75);font-size:14px;margin-bottom:16px;}
+.hud-stats{display:flex;gap:22px;flex-wrap:wrap;position:relative;z-index:1;}
+.hud-stat b{display:block;font-family:var(--font-mono);font-size:20px;}
+.hud-stat span{font-size:11.5px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.05em;}
+.level-card{display:flex;flex-direction:column;justify-content:center;gap:10px;}
+.level-badge{display:flex;align-items:center;gap:10px;}
+.level-badge .lv-icon{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 210deg,var(--verde-vibrante),var(--lilas));display:flex;align-items:center;justify-content:center;font-weight:700;color:#08301F;font-family:var(--font-mono);}
+.progress-track{background:#EFEDE4;border-radius:100px;height:10px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--verde-vibrante),var(--verde-vibrante-2));border-radius:100px;transition:width .5s ease;}
+.xp-caption{font-family:var(--font-mono);font-size:12px;color:#5b6b62;}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.mini-card{background:#fff;border-radius:14px;padding:18px;border:1px solid rgba(11,61,46,.06);box-shadow:0 4px 14px rgba(11,61,46,.05);}
+.mini-card h4{font-family:var(--font-display);font-size:15px;margin-bottom:4px;}
+.mini-card p{font-size:12.5px;color:#5b6b62;}
+.section-label{font-family:var(--font-display);font-size:17px;margin:28px 0 12px;color:var(--azul-profundo);}
+
+/* ---------- ESTUDOS ---------- */
+.subject-card{
+  background:#fff;border-radius:16px;padding:20px;border:1px solid rgba(11,61,46,.07);box-shadow:0 4px 16px rgba(11,61,46,.06);
+  display:flex;flex-direction:column;gap:10px;transition:transform .15s;
+}
+.subject-card:hover{transform:translateY(-3px);}
+.subject-top{display:flex;justify-content:space-between;align-items:center;}
+.subject-icon{font-size:26px;}
+.subject-name{font-family:var(--font-display);font-size:16.5px;color:var(--azul-profundo);}
+.subject-meta{font-size:12px;color:#5b6b62;font-family:var(--font-mono);}
+.subject-pct{font-family:var(--font-mono);font-weight:700;color:var(--verde-vibrante-2);}
+
+.lesson-panel{margin-top:24px;}
+.lesson-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+.lesson-item{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(11,61,46,.07);border-radius:12px;padding:13px 16px;}
+.lesson-item.done{opacity:.65;}
+.lesson-item .li-left{display:flex;align-items:center;gap:12px;}
+.li-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--verde-vibrante);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--verde-vibrante);}
+.li-check.on{background:var(--verde-vibrante);color:#fff;}
+
+/* ---------- QUIZ ---------- */
+.quiz-setup{background:#fff;border-radius:18px;padding:26px;box-shadow:var(--shadow);max-width:640px;}
+.diff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;}
+.diff-btn{padding:12px 6px;border-radius:12px;background:#F3F1E8;font-weight:600;font-size:13px;text-align:center;border:2px solid transparent;}
+.diff-btn.active{border-color:var(--verde-vibrante);background:#E9FBEF;}
+.qty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;}
+.qty-btn{padding:12px 6px;border-radius:12px;background:#F3F1E8;font-weight:600;font-size:13px;text-align:center;border:2px solid transparent;}
+.qty-btn.active{border-color:var(--lilas);background:#F1ECFA;}
+.qty-btn.locked{opacity:.5;}
+
+.quiz-run{max-width:680px;background:#fff;border-radius:18px;padding:26px;box-shadow:var(--shadow);}
+.quiz-topbar{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:13px;color:#5b6b62;margin-bottom:14px;}
+.quiz-timer{font-weight:700;color:#B3261E;}
+.quiz-question{font-family:var(--font-display);font-size:19px;margin-bottom:18px;color:var(--azul-profundo);}
+.opt-btn{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;background:#F7F5EF;border:1.5px solid #EAE7DA;margin-bottom:10px;font-size:14.5px;transition:border-color .12s,background .12s;}
+.opt-btn:hover{border-color:var(--verde-vibrante);}
+.opt-btn.correct{background:#E4F9EA;border-color:var(--verde-vibrante);}
+.opt-btn.wrong{background:#FDECEC;border-color:#E4635B;}
+
+.result-wrap{max-width:640px;background:#fff;border-radius:18px;padding:30px;box-shadow:var(--shadow);text-align:center;}
+.result-ring{width:130px;height:130px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--verde-vibrante) calc(var(--pct)*1%), #EFEDE4 0);}
+.result-ring b{background:#fff;width:98px;height:98px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:24px;color:var(--azul-profundo);}
+.result-stats{display:flex;justify-content:center;gap:26px;margin:18px 0;flex-wrap:wrap;}
+.result-explain{text-align:left;margin-top:20px;display:flex;flex-direction:column;gap:10px;max-height:280px;overflow-y:auto;}
+.explain-item{background:#F7F5EF;border-radius:10px;padding:10px 12px;font-size:13px;}
+.explain-item.ok{border-left:3px solid var(--verde-vibrante);}
+.explain-item.bad{border-left:3px solid #E4635B;}
+
+/* ---------- DESAFIOS ---------- */
+.challenge-card{background:#fff;border-radius:16px;padding:20px;border:1px solid rgba(11,61,46,.07);display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 4px 14px rgba(11,61,46,.05);}
+.challenge-tag{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--azul-profundo);padding:4px 10px;border-radius:100px;display:inline-block;margin-bottom:6px;}
+.challenge-title{font-family:var(--font-display);font-size:16px;margin-bottom:3px;}
+.challenge-reward{font-family:var(--font-mono);font-size:12.5px;color:var(--dourado);font-weight:700;}
+.challenge-track{width:140px;flex-shrink:0;}
+
+/* ---------- JOGOS ---------- */
+.game-card{background:#fff;border-radius:16px;padding:20px;border:1px solid rgba(11,61,46,.07);box-shadow:0 4px 14px rgba(11,61,46,.05);position:relative;}
+.lock-overlay{position:absolute;inset:0;background:rgba(14,27,51,.86);border-radius:16px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin-top:16px;}
+.mem-card{aspect-ratio:1;background:var(--azul-profundo);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;cursor:pointer;user-select:none;}
+.mem-card.flipped,.mem-card.matched{background:#E9FBEF;color:var(--azul-profundo);}
+.mem-card.matched{opacity:.5;}
+.tf-card{background:#fff;border-radius:16px;padding:26px;max-width:520px;box-shadow:var(--shadow);}
+.tf-stmt{font-family:var(--font-display);font-size:18px;margin:14px 0 20px;}
+.tf-actions{display:flex;gap:12px;}
+
+/* ---------- RANKING ---------- */
+.rank-filters{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.rank-filters button{padding:8px 16px;border-radius:100px;background:#F3F1E8;font-size:13px;font-weight:600;color:#5b6b62;}
+.rank-filters button.active{background:var(--verde-escuro);color:#fff;}
+.rank-row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:13px 18px;margin-bottom:8px;border:1px solid rgba(11,61,46,.06);}
+.rank-row.me{border-color:var(--verde-vibrante);background:#F3FBF6;}
+.rank-pos{font-family:var(--font-mono);font-weight:700;width:26px;color:#5b6b62;}
+.rank-row:nth-child(-n+3) .rank-pos{color:var(--dourado);font-size:16px;}
+.rank-name{flex:1;font-weight:600;font-size:14.5px;}
+.rank-xp{font-family:var(--font-mono);font-size:13px;color:var(--verde-vibrante-2);font-weight:700;}
+
+/* ---------- PERFIL / AVATAR ---------- */
+.profile-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:18px;padding:24px;box-shadow:var(--shadow);}
+.profile-avatar{width:96px;height:96px;border-radius:50%;overflow:hidden;border:3px solid var(--verde-vibrante);flex-shrink:0;background:#EFEDE4;}
+.profile-avatar svg{width:100%;height:100%;}
+.profile-name{font-family:var(--font-display);font-size:22px;}
+.profile-badges{display:flex;gap:16px;margin-top:8px;flex-wrap:wrap;font-size:13.5px;color:#5b6b62;}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.ach-card{background:#fff;border-radius:14px;padding:16px;text-align:center;border:1px solid rgba(11,61,46,.06);}
+.ach-card.locked{opacity:.4;}
+.ach-icon{font-size:28px;margin-bottom:8px;}
+.ach-name{font-weight:700;font-size:13px;}
+.ach-desc{font-size:11.5px;color:#5b6b62;margin-top:2px;}
+
+.avatar-builder{display:grid;grid-template-columns:340px 1fr;gap:26px;}
+.avatar-preview{background:linear-gradient(160deg,var(--azul-profundo),var(--verde-escuro));border-radius:20px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+.avatar-preview .big-avatar{width:200px;height:200px;border-radius:50%;background:#fff;overflow:hidden;border:4px solid var(--dourado);}
+.avatar-preview .big-avatar svg{width:100%;height:100%;}
+.avatar-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.avatar-tabs button{padding:8px 14px;border-radius:100px;background:#F3F1E8;font-size:12.5px;font-weight:600;color:#5b6b62;}
+.avatar-tabs button.active{background:var(--lilas);color:#241a3d;}
+.item-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.item-card{background:#fff;border-radius:12px;padding:12px;text-align:center;border:2px solid transparent;position:relative;box-shadow:0 3px 10px rgba(11,61,46,.06);}
+.item-card.selected{border-color:var(--verde-vibrante);}
+.item-swatch{width:100%;aspect-ratio:1;border-radius:10px;margin-bottom:8px;}
+.item-name{font-size:12px;font-weight:600;}
+.item-lock{font-size:10.5px;color:var(--dourado);font-weight:700;margin-top:2px;}
+
+/* ---------- PLANOS PAGE / CHECKOUT ---------- */
+.checkout-card{background:#fff;border-radius:18px;padding:26px;max-width:460px;box-shadow:var(--shadow);}
+.pay-success{background:#E9FBEF;border:1px solid var(--verde-vibrante);border-radius:14px;padding:16px;text-align:center;color:#0B3D2E;font-weight:600;}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:980px){
+  .avatar-builder{grid-template-columns:1fr;}
+  .hud-grid{grid-template-columns:1fr;}
+  .grid-3,.grid-4{grid-template-columns:repeat(2,1fr);}
+  .plans-grid{grid-template-columns:1fr;}
+}
+@media(max-width:760px){
+  .nav-main{display:none;}
+  .search-box{display:none;}
+  .hamburger{display:flex;align-items:center;justify-content:center;}
+  .grid-3,.grid-4{grid-template-columns:1fr 1fr;}
+  .diff-grid{grid-template-columns:repeat(2,1fr);}
+  .view{padding:22px 16px 60px;}
+  .item-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:520px){
+  .grid-3,.grid-4,.item-grid{grid-template-columns:1fr 1fr;}
+  .ach-grid{grid-template-columns:1fr 1fr;}
+  .challenge-card{flex-direction:column;align-items:flex-start;}
+  .challenge-track{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="stars-bg" id="starsBg"></div>
+
+<!-- ===================== TELA DE AUTENTICAÇÃO ===================== -->
+<div id="screen-auth" class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo"><div class="orb"></div><b>Órbita Study</b></div>
+    <div class="tabbar">
+      <button id="tabLogin" class="active" onclick="setAuthTab('login')">Entrar</button>
+      <button id="tabSignup" onclick="setAuthTab('signup')">Criar conta</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="authLoginForm">
+      <h1 class="auth-title">Bem-vindo de volta</h1>
+      <p class="auth-sub">Continue sua jornada de conhecimento.</p>
+      <div class="login-method-toggle">
+        <button id="loginMethodEmailBtn" class="active" onclick="setLoginMethod('email')">E-mail</button>
+        <button id="loginMethodPhoneBtn" onclick="setLoginMethod('phone')">Telefone</button>
+      </div>
+      <div class="field" id="loginEmailField">
+        <label>E-mail</label>
+        <input type="email" id="loginEmail" placeholder="voce@email.com">
+      </div>
+      <div class="field hidden" id="loginPhoneField">
+        <label>Telefone</label>
+        <input type="tel" id="loginPhone" placeholder="(11) 91234-5678">
+      </div>
+      <div class="field">
+        <label>Senha</label>
+        <input type="password" id="loginPassword" placeholder="••••••••">
+      </div>
+      <div id="loginError" class="auth-error hidden"></div>
+      <button class="btn btn-primary btn-block" onclick="doLogin()">Entrar na Órbita</button>
+      <p class="auth-foot">Não tem conta? <b onclick="setAuthTab('signup')">Criar agora</b></p>
+    </div>
+
+    <!-- CADASTRO -->
+    <div id="authSignupForm" class="hidden">
+      <h1 class="auth-title">Comece sua jornada</h1>
+      <p class="auth-sub">Cadastro grátis. Cancele quando quiser.</p>
+      <div class="field">
+        <label>Nome</label>
+        <input type="text" id="signupName" placeholder="Seu nome">
+      </div>
+      <div class="login-method-toggle">
+        <button id="signupMethodEmailBtn" class="active" onclick="setSignupMethod('email')">Cadastrar com e-mail</button>
+        <button id="signupMethodPhoneBtn" onclick="setSignupMethod('phone')">Cadastrar com telefone</button>
+      </div>
+      <div class="field" id="signupEmailField">
+        <label>E-mail</label>
+        <input type="email" id="signupEmail" placeholder="voce@email.com">
+      </div>
+      <div class="field hidden" id="signupPhoneField">
+        <label>Telefone</label>
+        <input type="tel" id="signupPhone" placeholder="(11) 91234-5678">
+      </div>
+      <div class="field">
+        <label>Senha</label>
+        <input type="password" id="signupPassword" placeholder="Crie uma senha (mín. 4 caracteres)">
+      </div>
+      <div class="field">
+        <label>Código de convite (opcional)</label>
+        <input type="text" id="signupReferral" placeholder="Ex: ORB-AB12">
+      </div>
+      <div id="signupError" class="auth-error hidden"></div>
+      <button class="btn btn-primary btn-block" onclick="doSignup()">Criar minha conta</button>
+      <p class="auth-foot">Já tem conta? <b onclick="setAuthTab('login')">Entrar</b></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL DE PLANOS (na entrada) ===================== -->
+<div id="pricingModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closePricingModal()">✕</button>
+    <div class="modal-eyebrow">Planos Órbita</div>
+    <h2 class="modal-title">Escolha o seu ritmo de evolução</h2>
+    <p class="modal-sub">Estude no grátis, desbloqueie os jogos no Órbita+, ou vá de Premium e libere simulados estilo Enem e os pacotes de estilo dos ídolos.</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">🪐 Gratuito</div>
+        <div class="plan-price">R$ 0<span>/sempre</span></div>
+        <ul class="plan-list">
+          <li>Estudos, resumos e exercícios</li>
+          <li>Quizzes com até 20 questões</li>
+          <li>Desafio diário</li>
+          <li>Ranking e conquistas</li>
+          <li>Avatar básico</li>
+        </ul>
+        <button class="btn btn-outline btn-block" style="border-color:rgba(255,255,255,.5);color:#fff;" onclick="choosePlan('gratis')">Continuar no grátis</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-badge">Mais popular</div>
+        <div class="plan-name">🚀 Órbita+</div>
+        <div class="plan-price">R$ 14,99<span>/mês</span></div>
+        <ul class="plan-list">
+          <li>Tudo do grátis</li>
+          <li>Acesso completo à área de Jogos</li>
+          <li>Quizzes com até 50 questões</li>
+          <li>Estatísticas de progresso</li>
+        </ul>
+        <button class="btn btn-primary btn-block" onclick="openCheckout('orbita_plus')">Assinar Órbita+</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">👑 Premium</div>
+        <div class="plan-price">R$ 34,99<span>/mês</span></div>
+        <ul class="plan-list">
+          <li>Tudo do Órbita+</li>
+          <li>Simulado estilo Enem (até 90 questões)</li>
+          <li>Pacotes de estilo de ídolos no avatar</li>
+          <li>Desafios especiais exclusivos</li>
+        </ul>
+        <button class="btn btn-dark btn-block" style="background:var(--dourado);color:#241a00;" onclick="openCheckout('premium')">Assinar Premium</button>
+      </div>
+    </div>
+    <div class="referral-note">🎁 <b>Programa de indicação:</b> convide um amigo com o seu código — ele ganha desconto na primeira assinatura, e você ganha um desconto ainda maior na sua próxima cobrança. Insira um código de convite na hora do cadastro para ativar.</div>
+  </div>
+</div>
+
+<!-- ===================== CHECKOUT ===================== -->
+<div id="checkoutModal" class="modal-overlay hidden">
+  <div class="modal-card" style="max-width:480px;">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <div class="modal-eyebrow">Assinatura</div>
+    <h2 class="modal-title" id="checkoutTitle">Órbita+</h2>
+    <p class="modal-sub" id="checkoutSub">R$ 14,99/mês</p>
+    <div id="checkoutBody">
+      <div class="field"><label style="color:#fff;">Nome no cartão</label><input type="text" id="ckName" placeholder="Nome completo"></div>
+      <div class="field"><label style="color:#fff;">Número do cartão</label><input type="text" id="ckCard" placeholder="0000 0000 0000 0000" maxlength="19"></div>
+      <div style="display:flex;gap:10px;">
+        <div class="field" style="flex:1;"><label style="color:#fff;">Validade</label><input type="text" id="ckExp" placeholder="MM/AA"></div>
+        <div class="field" style="flex:1;"><label style="color:#fff;">CVV</label><input type="text" id="ckCvv" placeholder="123" maxlength="4"></div>
+      </div>
+      <div class="field"><label style="color:#fff;">Código de indicação (opcional)</label><input type="text" id="ckReferral" placeholder="Ex: ORB-AB12"></div>
+      <p style="font-size:11.5px;color:rgba(255,255,255,.55);margin-bottom:14px;">Ambiente de demonstração: nenhum cartão real é cobrado. Isso simula o fluxo de assinatura para fins do protótipo.</p>
+      <button class="btn btn-primary btn-block" onclick="confirmCheckout()">Confirmar assinatura</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP PRINCIPAL ===================== -->
+<div id="app" class="hidden">
+  <div class="topbar">
+    <div class="brand"><div class="orb"></div>Órbita Study</div>
+    <nav class="nav-main" id="navMain"></nav>
+    <div class="top-actions">
+      <div class="search-box">
+        <span class="s-ico">🔎</span>
+        <input type="text" id="searchInput" placeholder="Pesquisar..." oninput="doSearch(this.value)">
+        <div id="searchResults" class="search-results hidden"></div>
+      </div>
+      <button class="icon-btn" onclick="toggleDropdown('notifDrop')">🔔<span class="notif-dot"></span></button>
+      <div id="notifDrop" class="dropdown hidden">
+        <h4>Notificações</h4>
+        <div class="notif-item"><span class="n-ico">🏆</span><div><b>Novo desafio diário</b><br>Complete 3 quizzes de História hoje.</div></div>
+        <div class="notif-item"><span class="n-ico">🥇</span><div><b>Conquista desbloqueada</b><br>Você ganhou "Primeiro Passo".</div></div>
+        <div class="notif-item"><span class="n-ico">🔥</span><div><b>Sequência em risco</b><br>Estude hoje para não perder sua streak.</div></div>
+        <div class="notif-item"><span class="n-ico">📈</span><div><b>Você subiu no ranking</b><br>Agora você está no Top 10 semanal.</div></div>
+      </div>
+      <button class="icon-btn" onclick="goView('avatar')">👤</button>
+      <div class="avatar-chip" onclick="goView('perfil')" id="topAvatarChip"></div>
+      <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu"></div>
+
+  <!-- DASHBOARD -->
+  <div class="view" id="view-dashboard">
+    <div class="hud-grid">
+      <div class="card greeting-card">
+        <h2 id="greetName">Bom dia! 👋</h2>
+        <p>Vamos continuar sua jornada?</p>
+        <div class="hud-stats">
+          <div class="hud-stat"><b id="hudXp">0</b><span>XP total</span></div>
+          <div class="hud-stat"><b id="hudStreak">0 🔥</b><span>Sequência</span></div>
+          <div class="hud-stat"><b id="hudAch">0</b><span>Conquistas</span></div>
+          <div class="hud-stat"><b id="hudPlan">Grátis</b><span>Plano atual</span></div>
+        </div>
+      </div>
+      <div class="card level-card">
+        <div class="level-badge"><div class="lv-icon" id="lvIcon">1</div><div><div style="font-family:var(--font-display);font-weight:700;" id="lvName">Explorador</div><div class="xp-caption" id="lvXpText">0 / 500 XP</div></div></div>
+        <div class="progress-track"><div class="progress-fill" id="lvProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="section-label">O que você faz agora</div>
+    <div class="grid-4" id="nextActionsGrid"></div>
+
+    <div class="section-label">Desafio do dia</div>
+    <div id="dashDailyChallenge"></div>
+
+    <div class="section-label">Continue estudando</div>
+    <div class="grid-3" id="dashRecentSubjects"></div>
+  </div>
+
+  <!-- ESTUDOS -->
+  <div class="view hidden" id="view-estudos">
+    <div class="view-head"><div class="eyebrow">Biblioteca</div><h1 class="view-title">📚 Estudos</h1><p class="view-sub">Escolha uma matéria e continue de onde parou.</p></div>
+    <div class="grid-3" id="subjectsGrid"></div>
+    <div class="lesson-panel hidden" id="lessonPanel">
+      <div class="section-label" id="lessonPanelTitle">Conteúdos</div>
+      <div class="lesson-list" id="lessonList"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="view hidden" id="view-quiz">
+    <div class="view-head"><div class="eyebrow">Teste-se</div><h1 class="view-title">🧠 Quiz</h1><p class="view-sub">Teste seus conhecimentos, desafie sua mente e descubra até onde você consegue chegar!</p></div>
+    <div id="quizArea"></div>
+  </div>
+
+  <!-- DESAFIOS -->
+  <div class="view hidden" id="view-desafios">
+    <div class="view-head"><div class="eyebrow">Missões</div><h1 class="view-title">🏆 Desafios</h1><p class="view-sub">Complete desafios. Ganhe XP. Evolua.</p></div>
+    <div class="section-label">Diário</div>
+    <div id="challengesDaily"></div>
+    <div class="section-label">Semanal</div>
+    <div id="challengesWeekly"></div>
+    <div class="section-label">Especial</div>
+    <div id="challengesSpecial"></div>
+  </div>
+
+  <!-- JOGOS -->
+  <div class="view hidden" id="view-jogos">
+    <div class="view-head"><div class="eyebrow">Aprender jogando</div><h1 class="view-title">🎮 Jogos</h1><p class="view-sub">Estou jogando, mas estou aprendendo.</p></div>
+    <div id="gamesArea"></div>
+  </div>
+
+  <!-- RANKING -->
+  <div class="view hidden" id="view-ranking">
+    <div class="view-head"><div class="eyebrow">Competição</div><h1 class="view-title">🥇 Ranking</h1><p class="view-sub">Baseado em XP acumulado.</p></div>
+    <div class="rank-filters">
+      <button class="active" onclick="setRankFilter('semanal',this)">Semanal</button>
+      <button onclick="setRankFilter('mensal',this)">Mensal</button>
+      <button onclick="setRankFilter('geral',this)">Geral</button>
+      <button onclick="setRankFilter('materia',this)">Por matéria</button>
+    </div>
+    <div id="rankingList"></div>
+  </div>
+
+  <!-- PERFIL -->
+  <div class="view hidden" id="view-perfil">
+    <div class="profile-head">
+      <div class="profile-avatar" id="profileAvatarBig"></div>
+      <div>
+        <div class="profile-name" id="profileName">—</div>
+        <div class="profile-badges">
+          <span>🚀 Nível <b id="pfLevel">1</b></span>
+          <span>⭐ <b id="pfXp">0</b> XP</span>
+          <span>🔥 <b id="pfStreak">0</b> dias</span>
+          <span>🏆 <b id="pfAch">0</b> conquistas</span>
+        </div>
+      </div>
+      <div style="margin-left:auto;"><button class="btn btn-outline" onclick="goView('avatar')">Editar avatar</button></div>
+    </div>
+    <div class="section-label">Conquistas</div>
+    <div class="ach-grid" id="achGrid"></div>
+    <div class="section-label">Progresso por matéria</div>
+    <div class="grid-3" id="profileSubjects"></div>
+  </div>
+
+  <!-- AVATAR -->
+  <div class="view hidden" id="view-avatar">
+    <div class="view-head"><div class="eyebrow">Personalize</div><h1 class="view-title">✨ Meu avatar</h1><p class="view-sub">Monte seu visual. A maioria das roupas, cabelos e pacotes de estilo é paga.</p></div>
+    <div class="avatar-builder">
+      <div class="avatar-preview">
+        <div class="big-avatar" id="avatarPreviewBig"></div>
+        <div style="color:#fff;font-family:var(--font-mono);font-size:12px;" id="avatarCoins">🪙 0 moedas</div>
+        <button class="btn btn-ghost btn-small" onclick="goView('planos')">Ver planos</button>
+      </div>
+      <div>
+        <div class="avatar-tabs" id="avatarTabs"></div>
+        <div class="item-grid" id="avatarItems"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLANOS (página) -->
+  <div class="view hidden" id="view-planos">
+    <div class="view-head"><div class="eyebrow">Assinatura</div><h1 class="view-title">💳 Planos Órbita</h1><p class="view-sub" id="planosCurrentText">Você está no plano Grátis.</p></div>
+    <div class="plans-grid" id="planosPageGrid" style="max-width:920px;"></div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   ÓRBITA STUDY — LÓGICA COMPLETA (localStorage como "backend" do navegador)
+   ========================================================================== */
+
+/* ---------------- DADOS BASE ---------------- */
+const SUBJECTS = [
+  {id:'matematica',name:'Matemática',icon:'📐'},
+  {id:'portugues',name:'Português',icon:'📝'},
+  {id:'literatura',name:'Literatura',icon:'📖'},
+  {id:'historia',name:'História',icon:'🏛️'},
+  {id:'geografia',name:'Geografia',icon:'🌍'},
+  {id:'biologia',name:'Biologia',icon:'🧬'},
+  {id:'fisica',name:'Física',icon:'⚛️'},
+  {id:'quimica',name:'Química',icon:'🧪'},
+  {id:'ingles',name:'Inglês',icon:'🔤'},
+  {id:'filosofia',name:'Filosofia',icon:'🦉'},
+  {id:'sociologia',name:'Sociologia',icon:'👥'}
+];
+
+const LEVELS = ['Explorador','Curioso','Aprendiz','Estudioso','Conhecedor','Estrategista','Mestre','Mentor'];
+
+const QUESTIONS = {
+  matematica:[
+    {q:'Quanto é 12 × 8?',o:['96','86','108','88'],a:0},
+    {q:'Qual é a raiz quadrada de 144?',o:['12','14','11','16'],a:0},
+    {q:'Em uma equação de 1º grau 2x + 4 = 10, quanto vale x?',o:['3','4','2','6'],a:0},
+    {q:'Qual a área de um quadrado de lado 5?',o:['25','20','10','15'],a:0},
+    {q:'Quanto é 15% de 200?',o:['30','15','20','25'],a:0},
+    {q:'Qual é o resultado de 7 - (-3)?',o:['10','4','-10','-4'],a:0},
+    {q:'Em um triângulo retângulo, como se chama o lado maior?',o:['Hipotenusa','Cateto','Base','Altura'],a:0},
+    {q:'Quanto é 9²?',o:['81','18','72','90'],a:0}
+  ],
+  portugues:[
+    {q:'Qual a classe gramatical da palavra "rapidamente"?',o:['Advérbio','Adjetivo','Substantivo','Verbo'],a:0},
+    {q:'Assinale o sinônimo de "árduo":',o:['Difícil','Fácil','Rápido','Leve'],a:0},
+    {q:'Qual figura de linguagem aparece em "o vento sussurrava segredos"?',o:['Personificação','Metáfora','Hipérbole','Antítese'],a:0},
+    {q:'O plural de "cidadão" é:',o:['Cidadãos','Cidadões','Cidadães','Cidadans'],a:0},
+    {q:'Qual é o antônimo de "generoso"?',o:['Mesquinho','Gentil','Amável','Solidário'],a:0},
+    {q:'Em "Se eu estudasse, passaria", o verbo "estudasse" está no:',o:['Pretérito imperfeito do subjuntivo','Futuro do indicativo','Presente do indicativo','Pretérito perfeito'],a:0},
+    {q:'Qual das opções é um substantivo coletivo de aves?',o:['Bando','Cardume','Matilha','Rebanho'],a:0}
+  ],
+  literatura:[
+    {q:'"Dom Casmurro" foi escrito por qual autor?',o:['Machado de Assis','José de Alencar','Graciliano Ramos','Clarice Lispector'],a:0},
+    {q:'O Modernismo brasileiro teve início oficialmente em:',o:['1922','1900','1945','1889'],a:0},
+    {q:'Quem escreveu "Vidas Secas"?',o:['Graciliano Ramos','Jorge Amado','Guimarães Rosa','Rachel de Queiroz'],a:0},
+    {q:'A "Semana de Arte Moderna" aconteceu em qual cidade?',o:['São Paulo','Rio de Janeiro','Salvador','Recife'],a:0},
+    {q:'Clarice Lispector é associada a qual movimento literário?',o:['Modernismo','Romantismo','Barroco','Arcadismo'],a:0},
+    {q:'Qual obra é considerada o marco do Romantismo no Brasil?',o:['"Suspiros Poéticos e Saudades"','"Iracema"','"O Cortiço"','"Memórias Póstumas"'],a:0}
+  ],
+  historia:[
+    {q:'A Proclamação da República no Brasil ocorreu em:',o:['1889','1822','1500','1930'],a:0},
+    {q:'A Revolução Francesa começou em:',o:['1789','1776','1804','1815'],a:0},
+    {q:'Quem proclamou a Independência do Brasil?',o:['Dom Pedro I','Dom Pedro II','Tiradentes','Getúlio Vargas'],a:0},
+    {q:'A Segunda Guerra Mundial terminou em:',o:['1945','1939','1918','1950'],a:0},
+    {q:'O que foi a Lei Áurea?',o:['Aboliu a escravidão no Brasil','Criou a república','Instituiu o voto feminino','Criou a Constituição de 1988'],a:0},
+    {q:'A Queda do Muro de Berlim ocorreu em:',o:['1989','1991','1975','1961'],a:0},
+    {q:'Getúlio Vargas governou o Brasil principalmente durante qual período?',o:['Era Vargas (1930-1945/1951-1954)','Período Colonial','Primeiro Reinado','Regência'],a:0}
+  ],
+  geografia:[
+    {q:'Qual é o maior oceano do mundo?',o:['Pacífico','Atlântico','Índico','Ártico'],a:0},
+    {q:'Qual é a capital da Austrália?',o:['Camberra','Sydney','Melbourne','Perth'],a:0},
+    {q:'O Rio Amazonas está localizado principalmente em qual continente?',o:['América do Sul','África','Ásia','Oceania'],a:0},
+    {q:'Qual é o maior deserto quente do mundo?',o:['Saara','Atacama','Gobi','Kalahari'],a:0},
+    {q:'O que caracteriza o clima equatorial?',o:['Quente e úmido o ano todo','Frio e seco','Temperado com quatro estações','Árido com pouca chuva'],a:0},
+    {q:'Qual é o país mais populoso do mundo atualmente?',o:['Índia','China','EUA','Indonésia'],a:0},
+    {q:'A Cordilheira dos Andes fica principalmente em qual continente?',o:['América do Sul','América do Norte','Europa','Ásia'],a:0}
+  ],
+  biologia:[
+    {q:'Qual organela é responsável pela respiração celular?',o:['Mitocôndria','Núcleo','Ribossomo','Complexo de Golgi'],a:0},
+    {q:'O DNA é composto por quantas bases nitrogenadas principais?',o:['4','2','6','3'],a:0},
+    {q:'Qual é a função dos glóbulos vermelhos?',o:['Transportar oxigênio','Combater infecções','Coagular o sangue','Produzir hormônios'],a:0},
+    {q:'A fotossíntese ocorre principalmente em qual organela?',o:['Cloroplasto','Mitocôndria','Núcleo','Vacúolo'],a:0},
+    {q:'Qual é a unidade básica da vida?',o:['Célula','Tecido','Órgão','Molécula'],a:0},
+    {q:'O processo de divisão celular que forma gametas é chamado de:',o:['Meiose','Mitose','Osmose','Difusão'],a:0},
+    {q:'Qual sistema é responsável pela defesa do corpo?',o:['Sistema imunológico','Sistema digestório','Sistema respiratório','Sistema muscular'],a:0}
+  ],
+  fisica:[
+    {q:'Qual é a unidade de medida de força no SI?',o:['Newton','Joule','Watt','Pascal'],a:0},
+    {q:'A velocidade da luz no vácuo é aproximadamente:',o:['300.000 km/s','150.000 km/s','1.000.000 km/s','30.000 km/s'],a:0},
+    {q:'A Primeira Lei de Newton também é chamada de:',o:['Lei da Inércia','Lei da Ação e Reação','Lei da Gravitação','Lei da Energia'],a:0},
+    {q:'Qual é a fórmula da energia cinética?',o:['E = mv²/2','E = mc²','E = mgh','E = Fd'],a:0},
+    {q:'O que mede um amperímetro?',o:['Corrente elétrica','Tensão','Resistência','Potência'],a:0},
+    {q:'Qual é a unidade de medida de energia no SI?',o:['Joule','Newton','Watt','Ampère'],a:0}
+  ],
+  quimica:[
+    {q:'Qual é o símbolo químico do ouro?',o:['Au','Or','Go','Ag'],a:0},
+    {q:'A água é composta por quais elementos?',o:['Hidrogênio e Oxigênio','Carbono e Oxigênio','Hidrogênio e Nitrogênio','Oxigênio e Nitrogênio'],a:0},
+    {q:'O pH de uma solução neutra é:',o:['7','0','14','1'],a:0},
+    {q:'Qual é o gás mais abundante na atmosfera terrestre?',o:['Nitrogênio','Oxigênio','Gás carbônico','Hidrogênio'],a:0},
+    {q:'Uma reação exotérmica é aquela que:',o:['Libera calor','Absorve calor','Não troca energia','Produz luz apenas'],a:0},
+    {q:'Qual partícula subatômica tem carga negativa?',o:['Elétron','Próton','Nêutron','Núcleon'],a:0}
+  ],
+  ingles:[
+    {q:'What is the past tense of "go"?',o:['Went','Goed','Gone','Going'],a:0},
+    {q:'Choose the correct translation for "livro":',o:['Book','Look','Cook','Hook'],a:0},
+    {q:'"She ___ to school every day." Fill the gap:',o:['goes','go','going','gone'],a:0},
+    {q:'What does "although" mean?',o:['Embora','Porque','Quando','Se'],a:0},
+    {q:'Which word is a synonym for "happy"?',o:['Glad','Sad','Angry','Tired'],a:0},
+    {q:'"I have ___ apple." Fill the gap:',o:['an','a','the','some'],a:0}
+  ],
+  filosofia:[
+    {q:'Sócrates é considerado o pai de qual área da filosofia?',o:['Ética','Metafísica','Lógica','Estética'],a:0},
+    {q:'"Penso, logo existo" é uma frase de qual filósofo?',o:['René Descartes','Platão','Aristóteles','Kant'],a:0},
+    {q:'O Mito da Caverna é uma alegoria de qual filósofo?',o:['Platão','Sócrates','Nietzsche','Hume'],a:0},
+    {q:'O existencialismo tem como um de seus principais nomes:',o:['Jean-Paul Sartre','Isaac Newton','Charles Darwin','Galileu Galilei'],a:0},
+    {q:'A ética estuda principalmente:',o:['Os valores morais e o comportamento humano','As leis físicas do universo','A origem das espécies','Os fenômenos econômicos'],a:0}
+  ],
+  sociologia:[
+    {q:'Quem é considerado um dos fundadores da Sociologia moderna?',o:['Émile Durkheim','Isaac Newton','Charles Darwin','René Descartes'],a:0},
+    {q:'O conceito de "fato social" foi desenvolvido por:',o:['Durkheim','Marx','Weber','Freud'],a:0},
+    {q:'Karl Marx é conhecido por analisar principalmente:',o:['As classes sociais e o capitalismo','A física quântica','A biologia evolutiva','A gramática'],a:0},
+    {q:'O que é mobilidade social?',o:['Mudança de posição de um indivíduo na hierarquia social','Migração entre países','Mudança de opinião política','Transporte urbano'],a:0},
+    {q:'Max Weber contribuiu com o conceito de:',o:['Ação social','Luta de classes','Seleção natural','Relatividade'],a:0}
+  ]
+};
+
+const ACHIEVEMENTS = [
+  {id:'primeiro_passo',icon:'🏅',name:'Primeiro Passo',desc:'Complete seu primeiro quiz.',check:u=>u.stats.quizzesDone>=1},
+  {id:'mente_curiosa',icon:'🧠',name:'Mente Curiosa',desc:'Complete 10 quizzes.',check:u=>u.stats.quizzesDone>=10},
+  {id:'constante',icon:'🔥',name:'Constante',desc:'Estude durante 7 dias consecutivos.',check:u=>u.streak>=7},
+  {id:'em_orbita',icon:'🚀',name:'Em Órbita',desc:'Alcance o nível 10.',check:u=>getLevelIndexFromXp(u.xp).levelNumber>=10},
+  {id:'mestre_conhecimento',icon:'👑',name:'Mestre do Conhecimento',desc:'Alcance 10.000 XP.',check:u=>u.xp>=10000},
+  {id:'jogador',icon:'🎮',name:'Jogador Nato',desc:'Complete um jogo.',check:u=>u.stats.gamesDone>=1},
+  {id:'desafiante',icon:'🏆',name:'Desafiante',desc:'Complete um desafio.',check:u=>u.stats.challengesDone>=1},
+  {id:'colecionador',icon:'🎨',name:'Estiloso',desc:'Personalize seu avatar.',check:u=>Object.keys(u.avatar.owned||{}).length>2}
+];
+
+const AVATAR_CATEGORIES = [
+  {id:'cabelo',name:'Cabelo'},
+  {id:'roupa',name:'Roupa'},
+  {id:'acessorio',name:'Acessório'},
+  {id:'famosos',name:'Pacotes de Ídolos'}
+];
+
+const AVATAR_ITEMS = {
+  cabelo:[
+    {id:'h_curto_preto',name:'Curto Preto',color:'#222',free:true},
+    {id:'h_curto_castanho',name:'Curto Castanho',color:'#6b4423',free:true},
+    {id:'h_longo_ruivo',name:'Longo Ruivo',color:'#b5432b',price:9},
+    {id:'h_azul_neon',name:'Azul Neon',color:'#2ecc71',price:12},
+    {id:'h_lilas',name:'Lilás',color:'#C9B8E8',price:12}
+  ],
+  roupa:[
+    {id:'r_camisa_verde',name:'Camisa Verde',color:'#2ECC71',free:true},
+    {id:'r_camisa_offwhite',name:'Camisa Off-white',color:'#F7F5EF',free:true},
+    {id:'r_jaqueta_azul',name:'Jaqueta Azul',color:'#16294A',price:14},
+    {id:'r_vestido_dourado',name:'Dourado Acadêmico',color:'#C9A227',price:18}
+  ],
+  acessorio:[
+    {id:'a_nenhum',name:'Nenhum',color:'#ddd',free:true},
+    {id:'a_oculos',name:'Óculos Redondos',color:'#333',free:true},
+    {id:'a_estrela',name:'Broche de Estrela',color:'#C9A227',price:8},
+    {id:'a_chapeu_form',name:'Capelo Acadêmico',color:'#0B3D2E',price:15}
+  ],
+  famosos:[
+    {id:'f_amy',name:'Pacote Amy W.',color:'#111',price:29},
+    {id:'f_olivia',name:'Pacote Olivia R.',color:'#a83259',price:29},
+    {id:'f_mj',name:'Pacote MJ',color:'#c0392b',price:29},
+    {id:'f_marilia',name:'Pacote Marília M.',color:'#8e44ad',price:29}
+  ]
+};
+
+/* ---------------- BANCO LOCAL ---------------- */
+const DB_KEY='orbita_db_v1';
+function loadDB(){
+  let raw=localStorage.getItem(DB_KEY);
+  if(!raw){
+    let db={users:{},currentUser:null};
+    localStorage.setItem(DB_KEY,JSON.stringify(db));
+    return db;
+  }
+  return JSON.parse(raw);
+}
+function saveDB(db){ localStorage.setItem(DB_KEY,JSON.stringify(db)); }
+let DB = loadDB();
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function genReferralCode(){ return 'ORB-'+Math.random().toString(36).slice(2,6).toUpperCase(); }
+function simpleHash(str){ let h=0; for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))|0;} return h.toString(); }
+
+function newUser(name, identifier, password, referredBy){
+  let progress={};
+  SUBJECTS.forEach(s=>progress[s.id]={done:0,total:8});
+  return {
+    id: identifier,
+    name: name,
+    passwordHash: simpleHash(password),
+    xp: 0,
+    streak: 0,
+    lastStudyDate: null,
+    plan: 'gratis',
+    coins: 20,
+    referralCode: genReferralCode(),
+    referredBy: referredBy || null,
+    discount: referredBy ? 0.15 : 0,
+    subjectProgress: progress,
+    achievements: {},
+    stats:{quizzesDone:0,gamesDone:0,challengesDone:0},
+    challenges:{dailyClaimed:false,weeklyProgress:0,weeklyClaimed:false,specialClaimed:false,dailyDate:null},
+    avatar:{cabelo:'h_curto_preto',roupa:'r_camisa_verde',acessorio:'a_nenhum',famosos:null,owned:{h_curto_preto:1,h_curto_castanho:1,r_camisa_verde:1,r_camisa_offwhite:1,a_nenhum:1,a_oculos:1}},
+    seenPricingModal:false
+  };
+}
+
+function getLevelIndexFromXp(xp){
+  // cada nível pede 500 XP a mais que o anterior de forma simples: nível = piso(xp/500)+1
+  let levelNumber = Math.floor(xp/500)+1;
+  let levelName = LEVELS[Math.min(levelNumber-1, LEVELS.length-1)] + (levelNumber>LEVELS.length ? ' '+levelNumber : '');
+  let base=(levelNumber-1)*500;
+  let next=levelNumber*500;
+  let pct=Math.round(((xp-base)/(next-base))*100);
+  return {levelNumber, levelName, base, next, pct};
+}
+
+function currentUser(){ return DB.users[DB.currentUser]; }
+function persist(){ saveDB(DB); }
+
+function addXp(amount, opts){
+  let u=currentUser(); if(!u) return;
+  u.xp += amount;
+  checkAchievements();
+  persist();
+  refreshHUD();
+}
+
+function checkAchievements(){
+  let u=currentUser(); if(!u) return;
+  ACHIEVEMENTS.forEach(a=>{
+    if(!u.achievements[a.id] && a.check(u)){
+      u.achievements[a.id]=true;
+    }
+  });
+}
+
+function touchStreak(){
+  let u=currentUser(); if(!u) return;
+  let today=todayStr();
+  if(u.lastStudyDate===today) return;
+  let yest=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  if(u.lastStudyDate===yest){ u.streak+=1; } else { u.streak=1; }
+  u.lastStudyDate=today;
+  persist();
+}
+
+/* ---------------- AUTENTICAÇÃO ---------------- */
+function setAuthTab(tab){
+  document.getElementById('tabLogin').classList.toggle('active',tab==='login');
+  document.getElementById('tabSignup').classList.toggle('active',tab==='signup');
+  document.getElementById('authLoginForm').classList.toggle('hidden',tab!=='login');
+  document.getElementById('authSignupForm').classList.toggle('hidden',tab!=='signup');
+}
+function setLoginMethod(m){
+  document.getElementById('loginMethodEmailBtn').classList.toggle('active',m==='email');
+  document.getElementById('loginMethodPhoneBtn').classList.toggle('active',m==='phone');
+  document.getElementById('loginEmailField').classList.toggle('hidden',m!=='email');
+  document.getElementById('loginPhoneField').classList.toggle('hidden',m!=='phone');
+}
+function setSignupMethod(m){
+  document.getElementById('signupMethodEmailBtn').classList.toggle('active',m==='email');
+  document.getElementById('signupMethodPhoneBtn').classList.toggle('active',m==='phone');
+  document.getElementById('signupEmailField').classList.toggle('hidden',m!=='email');
+  document.getElementById('signupPhoneField').classList.toggle('hidden',m!=='phone');
+}
+
+function doSignup(){
+  let name=document.getElementById('signupName').value.trim();
+  let usingEmail = !document.getElementById('signupMethodEmailBtn').classList.contains('active') ? false : true;
+  let identifier = usingEmail ? document.getElementById('signupEmail').value.trim().toLowerCase() : document.getElementById('signupPhone').value.trim();
+  let password = document.getElementById('signupPassword').value;
+  let referral = document.getElementById('signupReferral').value.trim().toUpperCase();
+  let errEl=document.getElementById('signupError');
+  errEl.classList.add('hidden');
+
+  if(!name || !identifier || !password){
+    errEl.textContent='Preencha nome, ' + (usingEmail?'e-mail':'telefone') + ' e senha.';
+    errEl.classList.remove('hidden'); return;
+  }
+  if(password.length<4){
+    errEl.textContent='A senha precisa ter pelo menos 4 caracteres.';
+    errEl.classList.remove('hidden'); return;
+  }
+  if(DB.users[identifier]){
+    errEl.textContent='Já existe uma conta com esse ' + (usingEmail?'e-mail':'telefone') + '. Faça login.';
+    errEl.classList.remove('hidden'); return;
+  }
+
+  let referredByUser=null;
+  if(referral){
+    referredByUser = Object.values(DB.users).find(u=>u.referralCode===referral);
+    if(referredByUser){
+      referredByUser.coins += 10; // recompensa por indicar
+      referredByUser.discount = 0.25; // desconto maior na próxima cobrança
+    }
+  }
+
+  let u=newUser(name, identifier, password, referredByUser?referredByUser.id:null);
+  DB.users[identifier]=u;
+  DB.currentUser=identifier;
+  persist();
+  enterApp(true);
+}
+
+function doLogin(){
+  let usingEmail = document.getElementById('loginMethodEmailBtn').classList.contains('active');
+  let identifier = usingEmail ? document.getElementById('loginEmail').value.trim().toLowerCase() : document.getElementById('loginPhone').value.trim();
+  let password = document.getElementById('loginPassword').value;
+  let errEl=document.getElementById('loginError');
+  errEl.classList.add('hidden');
+
+  let u=DB.users[identifier];
+  if(!u || u.passwordHash!==simpleHash(password)){
+    errEl.textContent='Credenciais inválidas. Verifique e tente novamente.';
+    errEl.classList.remove('hidden'); return;
+  }
+  DB.currentUser=identifier;
+  persist();
+  enterApp(false);
+}
+
+function logout(){
+  DB.currentUser=null;
+  persist();
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('screen-auth').classList.remove('hidden');
+  setAuthTab('login');
+}
+
+function enterApp(isNew){
+  document.getElementById('screen-auth').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  touchStreak();
+  buildNav();
+  buildMobileMenu();
+  goView('dashboard');
+  renderAvatarChip();
+  let u=currentUser();
+  if(!u.seenPricingModal){
+    u.seenPricingModal=true; persist();
+    document.getElementById('pricingModal').classList.remove('hidden');
+  }
+}
+
+/* ---------------- NAVEGAÇÃO ---------------- */
+const NAV_ITEMS=[
+  {id:'dashboard',label:'Início',icon:'🏠'},
+  {id:'estudos',label:'Estudos',icon:'📚'},
+  {id:'quiz',label:'Quiz',icon:'🧠'},
+  {id:'jogos',label:'Jogos',icon:'🎮'},
+  {id:'desafios',label:'Desafios',icon:'🏆'},
+  {id:'ranking',label:'Ranking',icon:'🥇'},
+  {id:'perfil',label:'Perfil',icon:'👤'}
+];
+let currentView='dashboard';
+
+function buildNav(){
+  let nav=document.getElementById('navMain');
+  nav.innerHTML='';
+  NAV_ITEMS.forEach(it=>{
+    let b=document.createElement('button');
+    b.textContent=it.label;
+    b.id='navBtn_'+it.id;
+    b.onclick=()=>goView(it.id);
+    nav.appendChild(b);
+  });
+}
+function buildMobileMenu(){
+  let m=document.getElementById('mobileMenu');
+  m.innerHTML='';
+  NAV_ITEMS.forEach(it=>{
+    let b=document.createElement('button');
+    b.textContent=it.icon+' '+it.label;
+    b.id='mnavBtn_'+it.id;
+    b.onclick=()=>{ goView(it.id); toggleMobileMenu(true); };
+    m.appendChild(b);
+  });
+  let sair=document.createElement('button');
+  sair.textContent='🚪 Sair';
+  sair.onclick=logout;
+  m.appendChild(sair);
+}
+function toggleMobileMenu(forceClose){
+  let m=document.getElementById('mobileMenu');
+  if(forceClose){ m.classList.remove('open'); return; }
+  m.classList.toggle('open');
+}
+
+function goView(id){
+  currentView=id;
+  document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden'));
+  let el=document.getElementById('view-'+id);
+  if(el) el.classList.remove('hidden');
+  NAV_ITEMS.forEach(it=>{
+    let b=document.getElementById('navBtn_'+it.id);
+    if(b) b.classList.toggle('active', it.id===id);
+    let mb=document.getElementById('mnavBtn_'+it.id);
+    if(mb) mb.classList.toggle('active', it.id===id);
+  });
+  document.getElementById('notifDrop')?.classList.add('hidden');
+  document.getElementById('searchResults')?.classList.add('hidden');
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  if(id==='dashboard') renderDashboard();
+  if(id==='estudos') renderEstudos();
+  if(id==='quiz') renderQuizSetup();
+  if(id==='desafios') renderDesafios();
+  if(id==='jogos') renderJogos();
+  if(id==='ranking') renderRanking();
+  if(id==='perfil') renderPerfil();
+  if(id==='avatar') renderAvatarBuilder();
+  if(id==='planos') renderPlanosPage();
+}
+
+function toggleDropdown(id){
+  document.getElementById(id).classList.toggle('hidden');
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.top-actions')){
+    document.getElementById('notifDrop')?.classList.add('hidden');
+  }
+  if(!e.target.closest('.search-box')){
+    document.getElementById('searchResults')?.classList.add('hidden');
+  }
+});
+
+/* ---------------- AVATAR SVG ---------------- */
+function avatarSvg(av){
+  let hair = (AVATAR_ITEMS.cabelo.find(i=>i.id===av.cabelo)||{}).color || '#222';
+  let roupa = (AVATAR_ITEMS.roupa.find(i=>i.id===av.roupa)||{}).color || '#2ECC71';
+  let acc = av.acessorio && av.acessorio!=='a_nenhum' ? (AVATAR_ITEMS.acessorio.find(i=>i.id===av.acessorio)||{}).color : null;
+  let famoso = av.famosos ? (AVATAR_ITEMS.famosos.find(i=>i.id===av.famosos)||{}).color : null;
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="50" fill="#F7F5EF"/>
+    <circle cx="50" cy="60" r="26" fill="${famoso||roupa}"/>
+    <circle cx="50" cy="38" r="20" fill="#F2C9A0"/>
+    <path d="M28 34 Q50 8 72 34 Q72 20 50 16 Q28 20 28 34 Z" fill="${hair}"/>
+    <circle cx="42" cy="40" r="2.4" fill="#12241C"/>
+    <circle cx="58" cy="40" r="2.4" fill="#12241C"/>
+    <path d="M42 48 Q50 53 58 48" stroke="#12241C" stroke-width="2" fill="none" stroke-linecap="round"/>
+    ${acc?`<circle cx="50" cy="66" r="5" fill="${acc}"/>`:''}
+  </svg>`;
+}
+function renderAvatarChip(){
+  let u=currentUser(); if(!u) return;
+  document.getElementById('topAvatarChip').innerHTML=avatarSvg(u.avatar);
+}
+
+/* ---------------- HUD / DASHBOARD ---------------- */
+function refreshHUD(){
+  let u=currentUser(); if(!u) return;
+  let lv=getLevelIndexFromXp(u.xp);
+  document.getElementById('greetName').textContent = greetingByHour()+', '+u.name.split(' ')[0]+'! 👋';
+  document.getElementById('hudXp').textContent=u.xp.toLocaleString('pt-BR');
+  document.getElementById('hudStreak').textContent=u.streak+' 🔥';
+  document.getElementById('hudAch').textContent=Object.keys(u.achievements).length;
+  document.getElementById('hudPlan').textContent = u.plan==='gratis'?'Grátis': u.plan==='orbita_plus'?'Órbita+':'Premium';
+  document.getElementById('lvIcon').textContent=lv.levelNumber;
+  document.getElementById('lvName').textContent='Nível '+lv.levelNumber+' — '+lv.levelName;
+  document.getElementById('lvXpText').textContent=(u.xp-lv.base)+' / '+(lv.next-lv.base)+' XP';
+  document.getElementById('lvProgressFill').style.width=lv.pct+'%';
+  renderAvatarChip();
+}
+function greetingByHour(){
+  let h=new Date().getHours();
+  if(h<12) return 'Bom dia';
+  if(h<18) return 'Boa tarde';
+  return 'Boa noite';
+}
+
+function renderDashboard(){
+  refreshHUD();
+  let actions=[
+    {icon:'📚',t:'Continuar estudando',v:'estudos'},
+    {icon:'🧠',t:'Fazer quiz',v:'quiz'},
+    {icon:'🏆',t:'Ver desafios',v:'desafios'},
+    {icon:'🥇',t:'Ver ranking',v:'ranking'}
+  ];
+  let grid=document.getElementById('nextActionsGrid');
+  grid.innerHTML='';
+  actions.forEach(a=>{
+    let d=document.createElement('div');
+    d.className='mini-card';
+    d.style.cursor='pointer';
+    d.innerHTML=`<div style="font-size:22px;margin-bottom:6px;">${a.icon}</div><h4>${a.t}</h4><p>Toque para continuar</p>`;
+    d.onclick=()=>goView(a.v);
+    grid.appendChild(d);
+  });
+
+  let u=currentUser();
+  let today=todayStr();
+  if(u.challenges.dailyDate!==today){ u.challenges.dailyClaimed=false; u.challenges.dailyDate=today; persist(); }
+  let dc=document.getElementById('dashDailyChallenge');
+  dc.innerHTML=`<div class="challenge-card">
+    <div><span class="challenge-tag">Diário</span><div class="challenge-title">Complete 3 quizzes de qualquer matéria</div><div class="challenge-reward">Recompensa: +100 XP</div></div>
+    <button class="btn ${u.challenges.dailyClaimed?'btn-outline':'btn-primary'} btn-small" ${u.challenges.dailyClaimed?'disabled':''} onclick="claimDaily()">${u.challenges.dailyClaimed?'Concluído':'Ir para quiz'}</button>
+  </div>`;
+
+  let recent=document.getElementById('dashRecentSubjects');
+  recent.innerHTML='';
+  SUBJECTS.slice(0,3).forEach(s=>{
+    let p=u.subjectProgress[s.id];
+    let pct=Math.round((p.done/p.total)*100);
+    let d=document.createElement('div');
+    d.className='subject-card';
+    d.innerHTML=subjectCardInner(s,p,pct);
+    d.onclick=()=>{ goView('estudos'); setTimeout(()=>openSubject(s.id),50); };
+    recent.appendChild(d);
+  });
+}
+function claimDaily(){ goView('quiz'); }
+
+/* ---------------- ESTUDOS ---------------- */
+function subjectCardInner(s,p,pct){
+  return `<div class="subject-top"><span class="subject-icon">${s.icon}</span><span class="subject-pct">${pct}%</span></div>
+    <div class="subject-name">${s.name.toUpperCase()}</div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="subject-meta">${p.done} de ${p.total} conteúdos concluídos</div>
+    <button class="btn btn-outline btn-small" style="align-self:flex-start;">CONTINUAR</button>`;
+}
+function renderEstudos(){
+  let u=currentUser();
+  let grid=document.getElementById('subjectsGrid');
+  grid.innerHTML='';
+  SUBJECTS.forEach(s=>{
+    let p=u.subjectProgress[s.id];
+    let pct=Math.round((p.done/p.total)*100);
+    let d=document.createElement('div');
+    d.className='subject-card';
+    d.style.cursor='pointer';
+    d.innerHTML=subjectCardInner(s,p,pct);
+    d.onclick=()=>openSubject(s.id);
+    grid.appendChild(d);
+  });
+  document.getElementById('lessonPanel').classList.add('hidden');
+}
+function openSubject(subId){
+  let u=currentUser();
+  let s=SUBJECTS.find(x=>x.id===subId);
+  let p=u.subjectProgress[subId];
+  document.getElementById('lessonPanel').classList.remove('hidden');
+  document.getElementById('lessonPanelTitle').textContent=s.icon+' Conteúdos de '+s.name;
+  let list=document.getElementById('lessonList');
+  list.innerHTML='';
+  for(let i=1;i<=p.total;i++){
+    let done=i<=p.done;
+    let row=document.createElement('div');
+    row.className='lesson-item'+(done?' done':'');
+    row.innerHTML=`<div class="li-left"><div class="li-check ${done?'on':''}">${done?'✓':i}</div><div>Conteúdo ${i} — ${s.name}</div></div>
+      <button class="btn btn-small ${done?'btn-outline':'btn-primary'}" onclick="completeLesson('${subId}',${i})">${done?'Revisar':'Concluir'}</button>`;
+    list.appendChild(row);
+  }
+  document.getElementById('lessonPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function completeLesson(subId,i){
+  let u=currentUser();
+  let p=u.subjectProgress[subId];
+  if(i>p.done){ p.done=i; addXp(15); touchStreak(); }
+  persist();
+  openSubject(subId);
+  renderEstudos();
+  openSubject(subId);
+}
+
+/* ---------------- QUIZ ---------------- */
+let quizState=null;
+function renderQuizSetup(){
+  let u=currentUser();
+  let area=document.getElementById('quizArea');
+  let subjOpts=SUBJECTS.map(s=>`<option value="${s.id}">${s.icon} ${s.name}</option>`).join('');
+  let maxQ = u.plan==='premium'?90 : u.plan==='orbita_plus'?50:20;
+  area.innerHTML=`
+    <div class="quiz-setup">
+      <div class="field"><label>Matéria</label><select id="qSubject">${subjOpts}</select></div>
+      <div class="field">
+        <label>Dificuldade</label>
+        <div class="diff-grid">
+          <div class="diff-btn active" data-d="facil" onclick="pickDiff(this)">🟢 Fácil</div>
+          <div class="diff-btn" data-d="medio" onclick="pickDiff(this)">🟡 Médio</div>
+          <div class="diff-btn" data-d="dificil" onclick="pickDiff(this)">🔴 Difícil</div>
+          <div class="diff-btn" data-d="desafio" onclick="pickDiff(this)">⚫ Desafio</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Quantidade de perguntas (seu plano: ${u.plan==='gratis'?'Grátis, até 20':u.plan==='orbita_plus'?'Órbita+, até 50':'Premium, até 90 (Enem)'})</label>
+        <div class="qty-grid">
+          <div class="qty-btn active" data-q="5" onclick="pickQty(this)">5 questões</div>
+          <div class="qty-btn ${maxQ<20?'locked':''}" data-q="20" onclick="pickQty(this)">20 questões</div>
+          <div class="qty-btn ${maxQ<50?'locked':''}" data-q="50" onclick="pickQty(this)">50 questões</div>
+        </div>
+        <div class="qty-grid" style="margin-top:10px;">
+          <div class="qty-btn ${maxQ<90?'locked':''}" data-q="90" onclick="pickQty(this)">90 questões (Enem) ${maxQ<90?'🔒':''}</div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="startQuiz()">Iniciar quiz</button>
+    </div>`;
+}
+let pickedDiff='facil', pickedQty=5;
+function pickDiff(el){ document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); pickedDiff=el.dataset.d; }
+function pickQty(el){
+  if(el.classList.contains('locked')){ goView('planos'); return; }
+  document.querySelectorAll('.qty-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); pickedQty=parseInt(el.dataset.q);
+}
+
+function startQuiz(){
+  let subj=document.getElementById('qSubject').value;
+  let bank=QUESTIONS[subj];
+  let questions=[];
+  for(let i=0;i<pickedQty;i++){ questions.push(bank[i%bank.length]); }
+  let timePerQ = pickedDiff==='facil'?30 : pickedDiff==='medio'?25 : pickedDiff==='dificil'?20:15;
+  quizState={
+    subj, questions, idx:0, correct:0, wrong:0, answers:[],
+    totalTime: timePerQ*pickedQty, timeLeft: timePerQ*pickedQty, timerId:null, qTime:timePerQ
+  };
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  clearInterval(quizState.timerId);
+  let area=document.getElementById('quizArea');
+  let q=quizState.questions[quizState.idx];
+  quizState.timeLeft=quizState.qTime;
+  area.innerHTML=`
+    <div class="quiz-run">
+      <div class="quiz-topbar">
+        <span>Pergunta ${quizState.idx+1}/${quizState.questions.length}</span>
+        <span class="quiz-timer" id="qTimer">${quizState.timeLeft}s</span>
+        <span id="qScore">Pontuação: ${quizState.correct*10}</span>
+      </div>
+      <div class="progress-track" style="margin-bottom:16px;"><div class="progress-fill" style="width:${(quizState.idx/quizState.questions.length)*100}%"></div></div>
+      <div class="quiz-question">${q.q}</div>
+      <div id="optsWrap">${q.o.map((o,i)=>`<button class="opt-btn" onclick="answerQuiz(${i})">${o}</button>`).join('')}</div>
+    </div>`;
+  quizState.timerId=setInterval(()=>{
+    quizState.timeLeft--;
+    let t=document.getElementById('qTimer');
+    if(t) t.textContent=quizState.timeLeft+'s';
+    if(quizState.timeLeft<=0){ clearInterval(quizState.timerId); answerQuiz(-1); }
+  },1000);
+}
+function answerQuiz(choice){
+  clearInterval(quizState.timerId);
+  let q=quizState.questions[quizState.idx];
+  let opts=document.querySelectorAll('#optsWrap .opt-btn');
+  opts.forEach((b,i)=>{
+    b.onclick=null;
+    if(i===q.a) b.classList.add('correct');
+    else if(i===choice) b.classList.add('wrong');
+  });
+  let isCorrect = choice===q.a;
+  if(isCorrect) quizState.correct++; else quizState.wrong++;
+  quizState.answers.push({q:q.q, correct:isCorrect, correctText:q.o[q.a]});
+  setTimeout(()=>{
+    quizState.idx++;
+    if(quizState.idx>=quizState.questions.length){ finishQuiz(); }
+    else{ renderQuizQuestion(); }
+  }, 700);
+}
+function finishQuiz(){
+  let u=currentUser();
+  let total=quizState.questions.length;
+  let pct=Math.round((quizState.correct/total)*100);
+  let xpGained = quizState.correct*10 + 50;
+  u.stats.quizzesDone++;
+  u.challenges.weeklyProgress += quizState.correct;
+  addXp(xpGained);
+  touchStreak();
+  checkAchievements();
+  persist();
+
+  let area=document.getElementById('quizArea');
+  area.innerHTML=`
+    <div class="result-wrap">
+      <div class="result-ring" style="--pct:${pct}"><b>${pct}%</b></div>
+      <h2 style="font-family:var(--font-display);font-size:22px;">Quiz concluído!</h2>
+      <div class="result-stats">
+        <div class="hud-stat"><b style="color:#0B3D2E;">${quizState.correct}</b><span style="color:#5b6b62;">Acertos</span></div>
+        <div class="hud-stat"><b style="color:#0B3D2E;">${quizState.wrong}</b><span style="color:#5b6b62;">Erros</span></div>
+        <div class="hud-stat"><b style="color:#0B3D2E;">+${xpGained}</b><span style="color:#5b6b62;">XP ganho</span></div>
+      </div>
+      <div class="result-explain">${quizState.answers.map(a=>`<div class="explain-item ${a.correct?'ok':'bad'}">${a.q}<br><b>Resposta correta:</b> ${a.correctText}</div>`).join('')}</div>
+      <div style="display:flex;gap:10px;margin-top:20px;">
+        <button class="btn btn-outline btn-block" onclick="renderQuizSetup()">Escolher outro quiz</button>
+        <button class="btn btn-primary btn-block" onclick="startQuiz()">TENTAR NOVAMENTE</button>
+      </div>
+    </div>`;
+  refreshHUD();
+}
+
+/* ---------------- DESAFIOS ---------------- */
+function renderDesafios(){
+  let u=currentUser();
+  let today=todayStr();
+  if(u.challenges.dailyDate!==today){ u.challenges.dailyClaimed=false; u.challenges.dailyDate=today; persist(); }
+
+  document.getElementById('challengesDaily').innerHTML=`
+    <div class="challenge-card">
+      <div><span class="challenge-tag">Hoje</span><div class="challenge-title">Complete 3 quizzes de qualquer matéria</div><div class="challenge-reward">Recompensa: +100 XP</div></div>
+      <button class="btn ${u.challenges.dailyClaimed?'btn-outline':'btn-primary'} btn-small" ${u.challenges.dailyClaimed || u.stats.quizzesDone<3?'':''} onclick="claimChallenge('daily')" ${u.challenges.dailyClaimed?'disabled':''}>${u.challenges.dailyClaimed?'Resgatado':'Resgatar'}</button>
+    </div>`;
+
+  document.getElementById('challengesWeekly').innerHTML=`
+    <div class="challenge-card">
+      <div><span class="challenge-tag">Semana</span><div class="challenge-title">Acerte 20 questões esta semana (${Math.min(u.challenges.weeklyProgress,20)}/20)</div><div class="challenge-reward">Recompensa: 🏅 Medalha + 500 XP</div></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="challenge-track"><div class="progress-track"><div class="progress-fill" style="width:${Math.min((u.challenges.weeklyProgress/20)*100,100)}%"></div></div></div>
+        <button class="btn ${u.challenges.weeklyClaimed?'btn-outline':'btn-primary'} btn-small" onclick="claimChallenge('weekly')" ${u.challenges.weeklyClaimed || u.challenges.weeklyProgress<20?'disabled':''}>${u.challenges.weeklyClaimed?'Resgatado':'Resgatar'}</button>
+      </div>
+    </div>`;
+
+  document.getElementById('challengesSpecial').innerHTML=`
+    <div class="challenge-card">
+      <div><span class="challenge-tag">Evento</span><div class="challenge-title">Complete um jogo e um quiz no mesmo dia</div><div class="challenge-reward">Recompensa: +250 XP</div></div>
+      <button class="btn ${u.challenges.specialClaimed?'btn-outline':'btn-primary'} btn-small" onclick="claimChallenge('special')" ${u.challenges.specialClaimed || u.stats.gamesDone<1 || u.stats.quizzesDone<1?'disabled':''}>${u.challenges.specialClaimed?'Resgatado':'Resgatar'}</button>
+    </div>`;
+}
+function claimChallenge(type){
+  let u=currentUser();
+  if(type==='daily' && !u.challenges.dailyClaimed && u.stats.quizzesDone>=3){ u.challenges.dailyClaimed=true; addXp(100); u.stats.challengesDone++; }
+  if(type==='weekly' && !u.challenges.weeklyClaimed && u.challenges.weeklyProgress>=20){ u.challenges.weeklyClaimed=true; addXp(500); u.stats.challengesDone++; }
+  if(type==='special' && !u.challenges.specialClaimed && u.stats.gamesDone>=1 && u.stats.quizzesDone>=1){ u.challenges.specialClaimed=true; addXp(250); u.stats.challengesDone++; }
+  persist();
+  renderDesafios();
+  refreshHUD();
+}
+
+/* ---------------- JOGOS ---------------- */
+function hasGamesAccess(){ let u=currentUser(); return u.plan==='orbita_plus' || u.plan==='premium'; }
+function renderJogos(){
+  let area=document.getElementById('gamesArea');
+  let locked = !hasGamesAccess();
+  area.innerHTML=`
+    <div class="grid-3">
+      <div class="game-card">
+        <h4 style="font-family:var(--font-display);">✅❌ Verdadeiro ou Falso</h4>
+        <p style="font-size:13px;color:#5b6b62;margin:6px 0 12px;">Responda rápido antes do tempo acabar.</p>
+        <button class="btn btn-primary btn-small" onclick="openGame('tf')">Jogar</button>
+        ${locked?'<div class="lock-overlay"><div style="font-size:26px;">🔒</div><div>Disponível no Órbita+ ou Premium</div><button class="btn btn-primary btn-small" onclick="goView(\'planos\')">Ver planos</button></div>':''}
+      </div>
+      <div class="game-card">
+        <h4 style="font-family:var(--font-display);">🧩 Jogo da Memória</h4>
+        <p style="font-size:13px;color:#5b6b62;margin:6px 0 12px;">Combine os pares de conceitos.</p>
+        <button class="btn btn-primary btn-small" onclick="openGame('memory')">Jogar</button>
+        ${locked?'<div class="lock-overlay"><div style="font-size:26px;">🔒</div><div>Disponível no Órbita+ ou Premium</div><button class="btn btn-primary btn-small" onclick="goView(\'planos\')">Ver planos</button></div>':''}
+      </div>
+      <div class="game-card">
+        <h4 style="font-family:var(--font-display);">⚡ Quiz Relâmpago</h4>
+        <p style="font-size:13px;color:#5b6b62;margin:6px 0 12px;">10 segundos por pergunta, sem piedade.</p>
+        <button class="btn btn-primary btn-small" onclick="openGame('lightning')">Jogar</button>
+        ${locked?'<div class="lock-overlay"><div style="font-size:26px;">🔒</div><div>Disponível no Órbita+ ou Premium</div><button class="btn btn-primary btn-small" onclick="goView(\'planos\')">Ver planos</button></div>':''}
+      </div>
+    </div>
+    <div id="gamePlayArea" style="margin-top:22px;"></div>`;
+}
+function openGame(type){
+  if(!hasGamesAccess()){ goView('planos'); return; }
+  if(type==='tf') startTF();
+  if(type==='memory') startMemory();
+  if(type==='lightning'){ pickedQty=5; pickedDiff='desafio'; goView('quiz'); setTimeout(()=>{document.getElementById('qSubject').value='matematica'; startQuiz();},80); }
+}
+function markGameDone(){
+  let u=currentUser(); u.stats.gamesDone++; persist();
+}
+function startTF(){
+  const statements=[
+    {t:'A água ferve a 100°C ao nível do mar.',v:true},
+    {t:'O Brasil foi descoberto em 1500.',v:true},
+    {t:'A capital da França é Londres.',v:false},
+    {t:'Machado de Assis escreveu "Dom Casmurro".',v:true},
+    {t:'O sol gira ao redor da Terra.',v:false}
+  ];
+  let idx=0, score=0;
+  function render(){
+    let box=document.getElementById('gamePlayArea');
+    if(idx>=statements.length){
+      addXp(score*10+20); markGameDone();
+      box.innerHTML=`<div class="tf-card"><h3 style="font-family:var(--font-display);">Fim de jogo!</h3><p style="margin:10px 0;">Você acertou ${score} de ${statements.length}. XP ganho: ${score*10+20}</p><button class="btn btn-primary" onclick="startTF()">Jogar de novo</button></div>`;
+      return;
+    }
+    box.innerHTML=`<div class="tf-card">
+      <div class="challenge-tag">Pergunta ${idx+1}/${statements.length}</div>
+      <div class="tf-stmt">${statements[idx].t}</div>
+      <div class="tf-actions">
+        <button class="btn btn-primary btn-block" onclick="answerTF(true)">✅ Verdadeiro</button>
+        <button class="btn btn-outline btn-block" onclick="answerTF(false)">❌ Falso</button>
+      </div>
+    </div>`;
+  }
+  window.answerTF=function(ans){
+    if(ans===statements[idx].v) score++;
+    idx++; render();
+  };
+  render();
+}
+function startMemory(){
+  const pairs=['📐 Matemática','📝 Português','🏛️ História','🌍 Geografia','🧬 Biologia','⚛️ Física'];
+  let cards=[...pairs,...pairs].map((v,i)=>({id:i,val:v,flipped:false,matched:false}));
+  cards.sort(()=>Math.random()-0.5);
+  let flippedIdx=[]; let matchedCount=0;
+  function render(){
+    let box=document.getElementById('gamePlayArea');
+    box.innerHTML=`<div class="card"><h3 style="font-family:var(--font-display);margin-bottom:10px;">Jogo da Memória</h3><div class="mem-grid" id="memGrid"></div></div>`;
+    let grid=document.getElementById('memGrid');
+    cards.forEach((c,i)=>{
+      let d=document.createElement('div');
+      d.className='mem-card'+(c.flipped||c.matched?' flipped':'')+(c.matched?' matched':'');
+      d.textContent=(c.flipped||c.matched)?c.val:'?';
+      d.onclick=()=>flipCard(i);
+      grid.appendChild(d);
+    });
+  }
+  function flipCard(i){
+    if(cards[i].flipped||cards[i].matched||flippedIdx.length>=2) return;
+    cards[i].flipped=true; flippedIdx.push(i); render();
+    if(flippedIdx.length===2){
+      let [a,b]=flippedIdx;
+      if(cards[a].val===cards[b].val){
+        cards[a].matched=true; cards[b].matched=true; matchedCount++;
+        flippedIdx=[];
+        render();
+        if(matchedCount===pairs.length){
+          addXp(80); markGameDone();
+          setTimeout(()=>{
+            document.getElementById('gamePlayArea').innerHTML+=`<div class="tf-card" style="margin-top:14px;"><h3 style="font-family:var(--font-display);">Você venceu! 🎉</h3><p style="margin:10px 0;">+80 XP</p><button class="btn btn-primary" onclick="startMemory()">Jogar de novo</button></div>`;
+          },300);
+        }
+      } else {
+        setTimeout(()=>{ cards[a].flipped=false; cards[b].flipped=false; flippedIdx=[]; render(); },800);
+      }
+    }
+  }
+  render();
+}
+
+/* ---------------- RANKING ---------------- */
+let rankFilter='semanal';
+function setRankFilter(f,el){
+  rankFilter=f;
+  document.querySelectorAll('.rank-filters button').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderRanking();
+}
+function renderRanking(){
+  let u=currentUser();
+  let all=Object.values(DB.users).map(x=>({name:x.name,xp:x.xp,me:x.id===u.id}));
+  // adiciona alguns concorrentes fictícios fixos para o ranking não ficar vazio
+  const bots=[
+    {name:'Ana Beatriz',xp:9840},{name:'Lucas Martins',xp:8760},{name:'Sofia Lima',xp:7920},
+    {name:'Pedro Alves',xp:6100},{name:'Helo Ferreira',xp:5430},{name:'Gabriel Souza',xp:4980},
+    {name:'Marina Costa',xp:4200},{name:'Rafael Dias',xp:3110}
+  ];
+  all=all.concat(bots.map(b=>({...b,me:false})));
+  all.sort((a,b)=>b.xp-a.xp);
+  let list=document.getElementById('rankingList');
+  list.innerHTML='';
+  all.forEach((r,i)=>{
+    let medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+    let row=document.createElement('div');
+    row.className='rank-row'+(r.me?' me':'');
+    row.innerHTML=`<div class="rank-pos">${medal}</div><div class="rank-name">${r.name}${r.me?' (você)':''}</div><div class="rank-xp">${r.xp.toLocaleString('pt-BR')} XP</div>`;
+    list.appendChild(row);
+  });
+}
+
+/* ---------------- PERFIL ---------------- */
+function renderPerfil(){
+  let u=currentUser();
+  let lv=getLevelIndexFromXp(u.xp);
+  document.getElementById('profileAvatarBig').innerHTML=avatarSvg(u.avatar);
+  document.getElementById('profileName').textContent=u.name;
+  document.getElementById('pfLevel').textContent=lv.levelNumber;
+  document.getElementById('pfXp').textContent=u.xp.toLocaleString('pt-BR');
+  document.getElementById('pfStreak').textContent=u.streak;
+  document.getElementById('pfAch').textContent=Object.keys(u.achievements).length;
+
+  let grid=document.getElementById('achGrid');
+  grid.innerHTML='';
+  ACHIEVEMENTS.forEach(a=>{
+    let unlocked=!!u.achievements[a.id];
+    let d=document.createElement('div');
+    d.className='ach-card'+(unlocked?'':' locked');
+    d.innerHTML=`<div class="ach-icon">${unlocked?a.icon:'🔒'}</div><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div>`;
+    grid.appendChild(d);
+  });
+
+  let sub=document.getElementById('profileSubjects');
+  sub.innerHTML='';
+  SUBJECTS.forEach(s=>{
+    let p=u.subjectProgress[s.id];
+    let pct=Math.round((p.done/p.total)*100);
+    let d=document.createElement('div');
+    d.className='subject-card';
+    d.innerHTML=subjectCardInner(s,p,pct);
+    sub.appendChild(d);
+  });
+}
+
+/* ---------------- AVATAR BUILDER ---------------- */
+let avatarTab='cabelo';
+function renderAvatarBuilder(){
+  let u=currentUser();
+  document.getElementById('avatarPreviewBig').innerHTML=avatarSvg(u.avatar);
+  document.getElementById('avatarCoins').textContent='🪙 '+u.coins+' moedas';
+  let tabs=document.getElementById('avatarTabs');
+  tabs.innerHTML='';
+  AVATAR_CATEGORIES.forEach(c=>{
+    let b=document.createElement('button');
+    b.textContent=c.name;
+    b.className=avatarTab===c.id?'active':'';
+    b.onclick=()=>{avatarTab=c.id; renderAvatarBuilder();};
+    tabs.appendChild(b);
+  });
+  let items=document.getElementById('avatarItems');
+  items.innerHTML='';
+  AVATAR_ITEMS[avatarTab].forEach(it=>{
+    let owned = it.free || u.avatar.owned[it.id];
+    let selected = u.avatar[avatarTab]===it.id;
+    let needsPremium = avatarTab==='famosos' && u.plan!=='premium';
+    let d=document.createElement('div');
+    d.className='item-card'+(selected?' selected':'');
+    d.innerHTML=`<div class="item-swatch" style="background:${it.color}"></div><div class="item-name">${it.name}</div>
+      ${owned?(needsPremium?'<div class="item-lock">Requer Premium</div>':'<div class="item-lock" style="color:#2ECC71;">Possui</div>'):`<div class="item-lock">🪙 ${it.price}</div>`}`;
+    d.onclick=()=>selectAvatarItem(avatarTab,it,owned,needsPremium);
+    items.appendChild(d);
+  });
+}
+function selectAvatarItem(cat,it,owned,needsPremium){
+  let u=currentUser();
+  if(needsPremium){ goView('planos'); return; }
+  if(!owned){
+    if(u.coins<it.price){ alert('Moedas insuficientes. Ganhe mais moedas completando desafios e conquistas, ou assine um plano.'); return; }
+    u.coins-=it.price; u.avatar.owned[it.id]=1;
+  }
+  u.avatar[cat]=it.id;
+  checkAchievements();
+  persist();
+  renderAvatarBuilder();
+  renderAvatarChip();
+}
+
+/* ---------------- PLANOS / CHECKOUT ---------------- */
+function closePricingModal(){ document.getElementById('pricingModal').classList.add('hidden'); }
+function choosePlan(plan){
+  let u=currentUser();
+  if(plan==='gratis'){ closePricingModal(); return; }
+}
+let checkoutPlan=null;
+function openCheckout(plan){
+  checkoutPlan=plan;
+  document.getElementById('checkoutTitle').textContent = plan==='orbita_plus'?'Órbita+':'Premium';
+  document.getElementById('checkoutSub').textContent = plan==='orbita_plus'?'R$ 14,99/mês':'R$ 34,99/mês';
+  document.getElementById('checkoutModal').classList.remove('hidden');
+}
+function closeCheckout(){ document.getElementById('checkoutModal').classList.add('hidden'); }
+function confirmCheckout(){
+  let name=document.getElementById('ckName').value.trim();
+  let card=document.getElementById('ckCard').value.trim();
+  let exp=document.getElementById('ckExp').value.trim();
+  let cvv=document.getElementById('ckCvv').value.trim();
+  let ref=document.getElementById('ckReferral').value.trim().toUpperCase();
+  if(!name||!card||!exp||!cvv){ alert('Preencha todos os dados de pagamento.'); return; }
+
+  let u=currentUser();
+  let referredByUser = ref ? Object.values(DB.users).find(x=>x.referralCode===ref) : null;
+  if(referredByUser && referredByUser.id!==u.id){
+    u.discount = Math.max(u.discount,0.15);
+    referredByUser.discount = 0.25;
+    referredByUser.coins += 10;
+  }
+  u.plan=checkoutPlan;
+  u.coins += checkoutPlan==='premium'?40:20;
+  persist();
+  closeCheckout();
+  closePricingModal();
+  document.getElementById('checkoutBody').innerHTML=`<div class="pay-success">✅ Assinatura ${checkoutPlan==='premium'?'Premium':'Órbita+'} ativada com sucesso!</div>`;
+  setTimeout(()=>{ document.getElementById('checkoutModal').classList.add('hidden'); renderQuizSetup(); refreshHUD(); if(currentView==='planos') renderPlanosPage(); if(currentView==='jogos') renderJogos(); },1200);
+}
+function renderPlanosPage(){
+  let u=currentUser();
+  document.getElementById('planosCurrentText').textContent='Você está no plano '+(u.plan==='gratis'?'Grátis.':u.plan==='orbita_plus'?'Órbita+.':'Premium.') + (u.discount>0?(' Você tem '+Math.round(u.discount*100)+'% de desconto por indicação disponível no checkout.'):'') + ' Seu código de indicação: '+u.referralCode;
+  let grid=document.getElementById('planosPageGrid');
+  grid.innerHTML=`
+    <div class="plan-card" style="background:#fff;color:#12241C;border-color:rgba(11,61,46,.1);">
+      <div class="plan-name">🪐 Gratuito</div>
+      <div class="plan-price" style="color:#12241C;">R$ 0<span style="color:#5b6b62;">/sempre</span></div>
+      <ul class="plan-list" style="color:#3c4a42;">
+        <li>Estudos, resumos e exercícios</li><li>Quizzes com até 20 questões</li><li>Desafio diário</li><li>Ranking e conquistas</li>
+      </ul>
+      <button class="btn btn-outline btn-block" ${u.plan==='gratis'?'disabled':''} onclick="downgradeToFree()">${u.plan==='gratis'?'Plano atual':'Voltar para o grátis'}</button>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-badge">Popular</div>
+      <div class="plan-name">🚀 Órbita+</div>
+      <div class="plan-price">R$ 14,99<span>/mês</span></div>
+      <ul class="plan-list"><li>Acesso completo aos Jogos</li><li>Quizzes com até 50 questões</li><li>Estatísticas de progresso</li></ul>
+      <button class="btn btn-primary btn-block" ${u.plan==='orbita_plus'?'disabled':''} onclick="openCheckout('orbita_plus')">${u.plan==='orbita_plus'?'Plano atual':'Assinar'}</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">👑 Premium</div>
+      <div class="plan-price">R$ 34,99<span>/mês</span></div>
+      <ul class="plan-list"><li>Simulado estilo Enem (até 90 questões)</li><li>Pacotes de estilo de ídolos</li><li>Desafios especiais</li></ul>
+      <button class="btn btn-dark btn-block" style="background:var(--dourado);color:#241a00;" ${u.plan==='premium'?'disabled':''} onclick="openCheckout('premium')">${u.plan==='premium'?'Plano atual':'Assinar'}</button>
+    </div>`;
+}
+function downgradeToFree(){
+  let u=currentUser(); u.plan='gratis'; persist(); renderPlanosPage(); refreshHUD();
+}
+
+/* ---------------- BUSCA GLOBAL ---------------- */
+function doSearch(term){
+  let box=document.getElementById('searchResults');
+  term=term.trim().toLowerCase();
+  if(!term){ box.classList.add('hidden'); return; }
+  let results=[];
+  SUBJECTS.forEach(s=>{ if(s.name.toLowerCase().includes(term)) results.push({cat:'Matéria',label:s.name,go:()=>{goView('estudos');setTimeout(()=>openSubject(s.id),50);}}); });
+  if('quiz'.includes(term)) results.push({cat:'Área',label:'Quiz',go:()=>goView('quiz')});
+  if('desafio'.includes(term)||'desafios'.includes(term)) results.push({cat:'Área',label:'Desafios',go:()=>goView('desafios')});
+  if('jogo'.includes(term)||'jogos'.includes(term)) results.push({cat:'Área',label:'Jogos',go:()=>goView('jogos')});
+  if('ranking'.includes(term)) results.push({cat:'Área',label:'Ranking',go:()=>goView('ranking')});
+  if('perfil'.includes(term)) results.push({cat:'Área',label:'Perfil',go:()=>goView('perfil')});
+  if('avatar'.includes(term)) results.push({cat:'Área',label:'Avatar',go:()=>goView('avatar')});
+  if('plano'.includes(term)||'planos'.includes(term)||'assinatura'.includes(term)) results.push({cat:'Área',label:'Planos',go:()=>goView('planos')});
+
+  if(results.length===0){ box.innerHTML='<div class="sr-item">Nenhum resultado</div>'; box.classList.remove('hidden'); return; }
+  box.innerHTML=results.map((r,i)=>`<div class="sr-item" onclick="window.__searchGo(${i})"><span>${r.label}</span><span class="sr-cat">${r.cat}</span></div>`).join('');
+  window.__searchGo=(i)=>{ results[i].go(); box.classList.add('hidden'); document.getElementById('searchInput').value=''; };
+  box.classList.remove('hidden');
+}
+
+/* ---------------- ESTRELAS DE FUNDO (decorativo) ---------------- */
+(function initStars(){
+  let bg=document.getElementById('starsBg');
+  for(let i=0;i<70;i++){
+    let s=document.createElement('span');
+    let size=Math.random()*2+1;
+    s.style.width=size+'px'; s.style.height=size+'px';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*4)+'s';
+    bg.appendChild(s);
+  }
+})();
+
+/* ---------------- INICIALIZAÇÃO ---------------- */
+(function init(){
+  if(DB.currentUser && DB.users[DB.currentUser]){
+    enterApp(false);
+  }
+})();
+</script>
+</body>
+</html>
